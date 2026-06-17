@@ -19,8 +19,8 @@ const businessParts = [
     path: "M338 60 C370 115 395 178 426 248",
   },
   {
-    label: "CRM",
-    detail: "Lead and customer data",
+    label: "Internal tools",
+    detail: "Apps, dashboards, and scattered software",
     position: "right-[6%] top-[18%]",
     path: "M720 115 C610 105 535 170 466 248",
   },
@@ -50,7 +50,7 @@ export function ProblemSection() {
       <SectionHeading
         eyebrow="The Problem"
         title="Growth gets harder when every part of the business is disconnected."
-        body="Your website, brand, CRM, marketing, content, and operations should not feel like separate projects. We bring them into one connected system so your business can work with less friction and more direction."
+        body="Your website, brand, internal tools, marketing, content, and operations should not feel like separate projects. We bring them into one connected system so your business can work with less friction and more direction."
       />
 
       <motion.div
@@ -70,8 +70,9 @@ export function ProblemSection() {
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--text-muted)]">
                 Disconnected parts
               </p>
-              <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">
-                Website, brand, CRM, marketing, content, and operations moving separately.
+              <p className="mt-2 text-sm font-semibold leading-6 text-[var(--text-primary)]">
+                Six paths, one business—each on its own line until they meet at the
+                center.
               </p>
             </div>
             <div className="rounded-full border border-[rgba(42,125,110,0.18)] bg-[var(--accent-glow)] px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
@@ -200,18 +201,18 @@ export function ProblemSection() {
                 One Connected System
               </span>
             </motion.div>
+          </div>
 
-            <div className="absolute bottom-5 left-5 right-5 z-30 grid gap-3 sm:grid-cols-2">
-              {["Less friction", "More direction"].map((outcome) => (
-                <div
-                  key={outcome}
-                  className="rounded-2xl border border-[rgba(42,125,110,0.18)] bg-white/86 px-4 py-3 text-sm font-bold text-[var(--accent-dark)] shadow-sm backdrop-blur-xl"
-                >
-                  <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
-                  {outcome}
-                </div>
-              ))}
-            </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {["Less friction", "More direction"].map((outcome) => (
+              <div
+                key={outcome}
+                className="rounded-2xl border border-[rgba(42,125,110,0.18)] bg-white/86 px-4 py-3 text-sm font-bold text-[var(--accent-dark)] shadow-sm backdrop-blur-xl"
+              >
+                <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
+                {outcome}
+              </div>
+            ))}
           </div>
         </motion.div>
       </motion.div>

@@ -44,7 +44,7 @@ export function FinalCTA() {
             <ButtonLink href="mailto:hello@singlesolution.com">
               Start a Project
             </ButtonLink>
-            <ButtonLink href="#process" variant="secondary">
+            <ButtonLink href="#portfolio" variant="secondary">
               See How We Work
             </ButtonLink>
           </motion.div>

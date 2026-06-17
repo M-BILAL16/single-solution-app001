@@ -8,8 +8,6 @@ import {
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
-import { proofPoints } from "@/lib/constants";
 import { fadeUp, scaleIn, staggerContainer } from "@/lib/motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { GradientBackground } from "@/components/ui/GradientBackground";
@@ -28,7 +26,7 @@ const staffAugmentationSteps = [
     step: "02",
     label: "Mobile Applications",
     description:
-      "We design and ship mobile experiences that feel fast, clear, and ready for real users.",
+      "We design and launch mobile experiences that feel fast, clear, and ready for real users.",
     benefit: "Product-quality apps without rebuilding your stack from scratch.",
     x: "50%",
     y: "16%",
@@ -39,31 +37,31 @@ const staffAugmentationSteps = [
     description:
       "We add skilled developers to your team with clear roles, onboarding, and delivery rhythm.",
     benefit: "Flexible capacity without the overhead of a full hiring cycle.",
-    x: "82%",
+    x: "76%",
     y: "18%",
   },
   {
     step: "04",
-    label: "Custom AI Solutions",
+    label: "LLM Training",
     description:
-      "We design bespoke AI tools, agents, and integrations tied to how your team actually works.",
-    benefit: "Practical AI systems your team can trust and use every day.",
+      "We prepare models and data pipelines so AI outputs match your business context and tone.",
+    benefit: "Models that understand your domain instead of generic responses.",
     x: "68%",
     y: "62%",
   },
   {
     step: "05",
-    label: "LLM Training",
+    label: "Custom AI Solutions",
     description:
-      "We prepare models and data pipelines so AI outputs match your business context and tone.",
-    benefit: "Models that understand your domain instead of generic responses.",
+      "We design bespoke AI tools, agents, and integrations tied to how your team actually works.",
+    benefit: "Practical AI systems your team can trust and use every day.",
     x: "32%",
     y: "62%",
   },
 ];
 
 const flowCoordinates = {
-  left: ["18%", "50%", "82%", "68%", "32%"],
+  left: ["18%", "50%", "76%", "68%", "32%"],
   top: ["18%", "16%", "18%", "62%", "62%"],
 };
 
@@ -107,13 +105,6 @@ export function Hero() {
           variants={staggerContainer}
           className="flex max-w-5xl flex-col items-center"
         >
-          <motion.div
-            variants={fadeUp}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/60 px-3 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[var(--text-secondary)] shadow-sm backdrop-blur-xl"
-          >
-            <Sparkles className="h-4 w-4 text-[var(--accent-primary)]" />
-            Premium digital systems
-          </motion.div>
           <motion.h1
             variants={fadeUp}
             className="max-w-4xl text-balance text-4xl font-semibold tracking-[-0.055em] text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
@@ -123,34 +114,20 @@ export function Hero() {
           </motion.h1>
           <motion.p
             variants={fadeUp}
-            className="mt-7 max-w-3xl text-pretty text-lg leading-8 text-[var(--text-secondary)] sm:text-xl"
+            className="mt-7 max-w-4xl text-pretty text-lg leading-8 text-[var(--text-secondary)] sm:text-xl"
           >
-            Single Solution designs and builds premium websites, automations,
-            funnels, and digital systems that help businesses move faster, look
-            sharper, and operate with clarity.
+            Single Solution designs & builds premium websites, automations,
+            funnels & digital systems that help businesses move faster, look
+            sharper & operate with clarity.
           </motion.p>
           <motion.div
             variants={fadeUp}
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <ButtonLink href="#contact">Start a Project</ButtonLink>
-            <ButtonLink href="#process" variant="secondary">
+            <ButtonLink href="#portfolio" variant="secondary">
               Explore Our Workflows
             </ButtonLink>
-          </motion.div>
-          <motion.div
-            variants={fadeUp}
-            className="mt-10 grid w-full max-w-4xl gap-3 sm:grid-cols-4"
-          >
-            {proofPoints.map((point) => (
-              <div
-                key={point}
-                className="rounded-2xl border border-[var(--border)] bg-white/[0.55] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] shadow-sm backdrop-blur-xl"
-              >
-                <span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--accent-primary)] shadow-[0_0_20px_rgba(42,125,110,0.45)]" />
-                {point}
-              </div>
-            ))}
           </motion.div>
         </motion.div>
 
@@ -160,22 +137,22 @@ export function Hero() {
           variants={scaleIn}
           className="relative mx-auto w-full max-w-6xl"
         >
-          <div className="solution-engine relative min-h-[50rem] overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/[0.45] p-5 shadow-[0_28px_90px_rgba(35,35,41,0.14)] backdrop-blur-2xl lg:h-[40rem] lg:min-h-0">
+          <div className="solution-engine relative min-h-[34rem] overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/[0.45] p-5 shadow-[0_28px_90px_rgba(35,35,41,0.14)] backdrop-blur-2xl lg:h-[34rem] lg:min-h-0">
             <div className="absolute inset-6 rounded-[2rem] border border-[var(--border)] bg-[linear-gradient(145deg,rgba(255,255,255,0.8),rgba(244,247,248,0.48))]" />
-            <div className="relative z-20 flex h-full min-h-[47rem] flex-col text-left lg:min-h-0">
-              <div className="relative flex-1 overflow-hidden rounded-[2rem] border border-[rgba(42,125,110,0.18)] bg-white/[0.42] p-5 pb-10 text-[var(--text-primary)] shadow-[0_24px_80px_rgba(42,125,110,0.14)] backdrop-blur-2xl">
+            <div className="relative z-20 flex h-full min-h-[30rem] flex-col text-left lg:min-h-0">
+              <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[2rem] border border-[rgba(42,125,110,0.18)] bg-white/[0.42] px-5 py-6 text-[var(--text-primary)] shadow-[0_24px_80px_rgba(42,125,110,0.14)] backdrop-blur-2xl">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(58,158,140,0.24),transparent_30%),radial-gradient(circle_at_88%_85%,rgba(74,150,204,0.18),transparent_34%),linear-gradient(145deg,rgba(255,255,255,0.74),rgba(244,247,248,0.34))]" />
-                <div className="absolute top-5 left-1/2 z-40 -translate-x-1/2">
-                  <div className="inline-flex items-center rounded-full border border-white/70 bg-white/80 px-4 py-2.5 shadow-[0_12px_36px_rgba(42,125,110,0.14)] backdrop-blur-xl">
-                    <h2 className="text-balance text-sm font-bold uppercase tracking-[0.22em] text-[var(--accent-primary)] sm:text-base">
-                      How we started
-                    </h2>
-                  </div>
+                <div className="relative z-40 shrink-0 px-2 text-center">
+                  <h2 className="mb-10 text-balance text-2xl font-semibold tracking-[-0.055em] sm:text-3xl">
+                    <span className="text-gradient-brand">Our Journey</span>
+                  </h2>
                 </div>
+                <div className="relative z-20 flex min-h-0 flex-1 items-center justify-center px-2 pb-2">
+                  <div className="relative aspect-[1000/520] h-full w-full max-h-[26rem] min-h-[22rem]">
                 <svg
                   aria-hidden="true"
                   className="absolute inset-0 h-full w-full"
-                  preserveAspectRatio="none"
+                  preserveAspectRatio="xMidYMid meet"
                   viewBox="0 0 1000 520"
                 >
                   <defs>
@@ -257,7 +234,6 @@ export function Hero() {
                   </motion.div>
                 ))}
 
-                <div className="relative z-20 h-full min-h-[37rem]">
                   {staffAugmentationSteps.map((step, index) => (
                     <motion.button
                       key={step.step}
@@ -316,6 +292,7 @@ export function Hero() {
                     </div>
                   </motion.div>
                   */}
+                  </div>
                 </div>
               </div>
             </div>

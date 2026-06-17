@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navLinks, services } from "@/lib/constants";
+import { industries, navLinks } from "@/lib/constants";
 import { ButtonLink } from "@/components/ui/Button";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[var(--bg-primary)] px-4 pb-6 pt-8">
+    <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--header-bg)] px-4 pb-6 pt-8 backdrop-blur-2xl">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(54,222,54,0.08),transparent_28rem),radial-gradient(circle_at_86%_78%,rgba(74,150,204,0.1),transparent_30rem)]" />
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2.25rem] border border-[var(--border)] bg-[var(--header-bg)] p-5 shadow-[var(--card-shadow)] backdrop-blur-2xl sm:p-7 lg:p-8">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(54,222,54,0.08),transparent_28rem),radial-gradient(circle_at_86%_78%,rgba(74,150,204,0.1),transparent_30rem)]" />
+        <div className="relative overflow-hidden p-5 sm:p-7 lg:p-8">
           <div className="relative z-10 grid gap-12 lg:grid-cols-[1.35fr_0.65fr_0.9fr]">
             <div>
               <Link
@@ -57,17 +57,17 @@ export function Footer() {
 
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">
-                Services
+                Industries
               </p>
               <div className="mt-5 grid gap-2">
-                {services.slice(0, 5).map((service) => (
+                {industries.slice(0, 5).map((industry) => (
                   <Link
-                    key={service.title}
-                    href="/#services"
+                    key={industry.title}
+                    href="/#industries"
                     className="group rounded-2xl border border-transparent px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:border-[var(--border)] hover:bg-white/[0.62] hover:text-[var(--text-primary)]"
                   >
                     <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-primary)] transition group-hover:bg-[#36de36]" />
-                    {service.title}
+                    {industry.title}
                   </Link>
                 ))}
               </div>

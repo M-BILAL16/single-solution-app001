@@ -3,45 +3,46 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Bot,
-  Boxes,
-  Funnel,
-  Gauge,
-  Palette,
-  Search,
-  TrendingUp,
-  Workflow,
+  Building2,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Scale,
+  Cpu,
+  ShoppingBag,
+  type LucideIcon,
 } from "lucide-react";
-import { services } from "@/lib/constants";
+import { industries } from "@/lib/constants";
 import { fadeUp, staggerContainer } from "@/lib/motion";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const serviceIcons = [
-  Palette,
-  Gauge,
-  Boxes,
-  Bot,
-  Funnel,
-  Search,
-  Workflow,
-  TrendingUp,
+const industryIcons: LucideIcon[] = [
+  Cpu,
+  Scale,
+  HeartPulse,
+  ShoppingBag,
+  Building2,
+  GraduationCap,
+  Landmark,
+  Factory,
 ];
 
 export function ServicesSection() {
-  const [activeService, setActiveService] = useState<number | null>(null);
+  const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
 
   return (
-    <Section id="services">
+    <Section id="industries">
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading
-          eyebrow="Services"
-          title="Everything your digital presence needs, built as one system."
-          body="From brand identity to launch-ready websites and backend automations, we connect the pieces that usually get built in isolation."
+          eyebrow="Industries"
+          title="Connected digital systems for the sectors you work in."
+          body="From SaaS and law firms to healthcare, retail, and operations-heavy teams—we adapt web, apps, automation, and AI to how each industry actually buys and works."
         />
         <p className="max-w-sm text-sm leading-7 text-[var(--text-secondary)]">
-          Each engagement is shaped around the business problem first, then
-          translated into strategy, interface, code, and workflow.
+          Every sector has different buyers, rules, and workflows. We start
+          there, then build the stack that fits—not a generic template.
         </p>
       </div>
 
@@ -52,21 +53,21 @@ export function ServicesSection() {
         viewport={{ once: true, margin: "-80px" }}
         variants={staggerContainer}
       >
-        {services.map((service, index) => {
-          const ServiceIcon = serviceIcons[index % serviceIcons.length];
-          const isFlipped = activeService === index;
+        {industries.map((industry, index) => {
+          const IndustryIcon = industryIcons[index % industryIcons.length];
+          const isFlipped = activeIndustry === index;
 
           return (
-            <motion.div key={service.title} variants={fadeUp} className="h-full">
+            <motion.div key={industry.title} variants={fadeUp} className="h-full">
               <motion.button
                 type="button"
                 aria-pressed={isFlipped}
-                onMouseEnter={() => setActiveService(index)}
-                onMouseLeave={() => setActiveService(null)}
-                onFocus={() => setActiveService(index)}
-                onBlur={() => setActiveService(null)}
-                onClick={() => setActiveService(index)}
-                className="service-flip-card group h-[20rem] w-full rounded-[2rem] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-light)]"
+                onMouseEnter={() => setActiveIndustry(index)}
+                onMouseLeave={() => setActiveIndustry(null)}
+                onFocus={() => setActiveIndustry(index)}
+                onBlur={() => setActiveIndustry(null)}
+                onClick={() => setActiveIndustry(index)}
+                className="service-flip-card group h-[20rem] w-full cursor-pointer rounded-[2rem] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-light)]"
               >
                 <motion.div
                   className="service-flip-inner relative h-full"
@@ -88,40 +89,19 @@ export function ServicesSection() {
                           whileHover={{ rotate: -4, scale: 1.04 }}
                           transition={{ duration: 0.25 }}
                         >
-                          <ServiceIcon className="h-6 w-6" strokeWidth={1.8} />
+                          <IndustryIcon className="h-6 w-6" strokeWidth={1.8} />
                         </motion.div>
                         <span className="rounded-full border border-[rgba(42,125,110,0.16)] bg-white/[0.72] px-3 py-2 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[var(--accent-dark)] backdrop-blur-xl">
-                          {service.eyebrow}
+                          {industry.eyebrow}
                         </span>
                       </div>
 
                       <div className="mt-auto">
-                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                          Service 0{index + 1}
-                        </p>
                         <h3 className="text-2xl font-semibold leading-tight tracking-[-0.05em] text-[var(--text-primary)]">
-                          {service.title}
+                          {industry.title}
                         </h3>
-                        <div className="mt-5 grid grid-cols-3 gap-2">
-                          {[0, 1, 2].map((bar) => (
-                            <motion.span
-                              key={bar}
-                              className="h-1.5 rounded-full bg-[var(--accent-primary)]/30"
-                              animate={{
-                                opacity: [0.35, 0.85, 0.35],
-                                scaleX: [0.72, 1, 0.72],
-                              }}
-                              transition={{
-                                duration: 2.4,
-                                repeat: Infinity,
-                                delay: bar * 0.24 + index * 0.04,
-                                ease: "easeInOut",
-                              }}
-                            />
-                          ))}
-                        </div>
-                        <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-primary)]">
-                          Hover or tap for details
+                        <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
+                          {industry.summary}
                         </p>
                       </div>
                     </div>
@@ -140,26 +120,30 @@ export function ServicesSection() {
                                 : "var(--gradient-main)",
                           }}
                         >
-                          <ServiceIcon className="h-5 w-5" strokeWidth={1.9} />
+                          <IndustryIcon className="h-5 w-5" strokeWidth={1.9} />
                         </span>
                         <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/75">
-                          Details
+                          What we build
                         </span>
                       </div>
 
-                      <p className="mt-5 text-sm leading-6 text-white/[0.78]">
-                        {service.description}
+                      <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.03em] text-white">
+                        {industry.title}
+                      </h3>
+
+                      <p className="mt-2 text-[0.8rem] leading-5 text-white/[0.78]">
+                        {industry.description}
                       </p>
 
-                      <div className="mt-auto grid gap-2 pt-5">
-                        {service.deliverables.map((item) => (
-                          <div
+                      <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                        {industry.deliverables.map((item) => (
+                          <span
                             key={item}
-                            className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3 py-2 text-xs font-semibold text-white/[0.88]"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-2.5 py-1 text-[0.7rem] font-semibold text-white/[0.88]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#36de36] shadow-[0_0_14px_rgba(54,222,54,0.8)]" />
+                            <span className="h-1 w-1 rounded-full bg-[#36de36] shadow-[0_0_12px_rgba(54,222,54,0.8)]" />
                             {item}
-                          </div>
+                          </span>
                         ))}
                       </div>
                     </div>

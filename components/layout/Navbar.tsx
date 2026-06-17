@@ -16,7 +16,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#services");
+  const [active, setActive] = useState("#industries");
   const displayedActive = pathname === "/" ? active : pathname;
 
   useEffect(() => {
@@ -89,18 +89,23 @@ export function Navbar() {
             event.preventDefault();
             handleNavigate("/#top");
           }}
-          className="group flex items-center gap-3 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]"
+          className={cn(
+            "group inline-flex items-center gap-2 rounded-full border py-1 pl-1 pr-3.5 shadow-sm backdrop-blur-xl transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)] sm:gap-2.5 sm:pr-4",
+            scrolled
+              ? "border-[var(--border)] bg-white/90 hover:bg-white"
+              : "border-white/70 bg-white/75 hover:bg-white/90",
+          )}
         >
-          <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white shadow-[var(--button-shadow)]">
+          <span className="grid h-8 w-8 shrink-0 place-items-center sm:h-9 sm:w-9">
             <Image
               src="/logos/single-solution-icon.png"
               alt=""
-              width={40}
-              height={40}
-              className="h-8 w-8 object-contain"
+              width={36}
+              height={36}
+              className="h-7 w-7 object-contain sm:h-8 sm:w-8"
             />
           </span>
-          <span className="hidden text-sm font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:block">
+          <span className="text-base font-bold tracking-[-0.03em] text-[var(--text-primary)]">
             Single Solution
           </span>
         </Link>
@@ -115,7 +120,7 @@ export function Navbar() {
                 handleNavigate(link.href);
               }}
               className={cn(
-                "relative rounded-full px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]",
+                "relative rounded-full px-4 py-2 text-sm font-semibold text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]",
                 isActiveLink(link.href) ? "text-[var(--text-primary)]" : "",
               )}
             >
